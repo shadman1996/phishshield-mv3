@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PhishShield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">🛡️ <span>PhishShield</span></div>
+    <label class="toggle">
+      <input type="checkbox" id="strictMode" />
+      <span>Strict</span>
+    </label>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <span class="label">Active Tab Risk</span>
+      <span id="tabBadge" class="badge safe">SAFE</span>
+    </div>
+    <div class="score-line">
+      <strong id="tabScore">0</strong><span class="muted"> / 100</span>
+    </div>
+    <div id="tabHost" class="host">—</div>
+    <ul id="tabReasons" class="reasons"></ul>
+  </section>
+
+  <section class="card">
+    <div class="label">Manual URL Check</div>
+    <div class="scan-row">
+      <input id="manualUrl" type="text" placeholder="Paste suspicious link..." />
+      <button id="scanBtn">Scan</button>
+    </div>
+    <div id="manualResult" class="manual-result"></div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <span class="label">Recent Alerts</span>
+      <button id="clearBtn" class="link-btn">Clear</button>
+    </div>
+    <ul id="alertsList" class="alerts"></ul>
+  </section>
+
+  <footer>100% local · zero telemetry · pair with OS antivirus</footer>
+  <script src="analyzer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

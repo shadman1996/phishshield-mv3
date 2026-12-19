@@ -1,0 +1,12 @@
+{
+  "name": "phishshield-mv3",
+  "version": "1.0.0",
+  "description": "Zero-telemetry Manifest V3 Chrome extension for local phishing URL, homograph domain, risky download, and insecure login-form detection.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

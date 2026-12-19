@@ -1,0 +1,124 @@
+body {
+  margin: 0;
+  width: 340px;
+  background: #0b1120;
+  color: #e2e8f0;
+  font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+  padding: 12px;
+  box-sizing: border-box;
+}
+header, .row, .scan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header {
+  margin-bottom: 10px;
+}
+.brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #94a3b8;
+  cursor: pointer;
+}
+.card {
+  background: #111a2e;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.badge.safe { background: #0f766e; color: #ccfbf1; }
+.badge.caution { background: #b45309; color: #fef3c7; }
+.badge.high { background: #dc2626; color: #fee2e2; }
+.badge.critical { background: #7f1d1d; color: #fecaca; }
+.score-line {
+  margin-top: 4px;
+  font-size: 22px;
+}
+.muted {
+  font-size: 12px;
+  color: #64748b;
+}
+.host {
+  font: 12px Consolas, monospace;
+  color: #93c5fd;
+  word-break: break-all;
+  margin-top: 2px;
+}
+.reasons, .alerts {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.alerts {
+  max-height: 130px;
+  overflow-y: auto;
+  list-style: none;
+  padding-left: 0;
+}
+.alerts li {
+  border-top: 1px solid #1e293b;
+  padding: 6px 0;
+  word-break: break-word;
+}
+.alerts li:first-child { border-top: none; }
+.scan-row {
+  margin-top: 6px;
+}
+input[type="text"] {
+  flex: 1;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.link-btn {
+  background: transparent;
+  color: #93c5fd;
+  padding: 2px 4px;
+}
+.manual-result {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+footer {
+  text-align: center;
+  font-size: 11px;
+  color: #64748b;
+}

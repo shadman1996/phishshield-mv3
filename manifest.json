@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "PhishShield — Local Browser Threat Guard",
+  "version": "1.0.0",
+  "description": "Privacy-first local browser security extension that detects phishing URLs, homograph domains, risky downloads, and insecure login forms — 100% offline, zero telemetry.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "downloads",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["analyzer.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PhishShield Threat Guard"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
