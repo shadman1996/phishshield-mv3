@@ -75,6 +75,34 @@
     }
   }
 
+  function checkTransportAndMixedContent() {
+    if (location.protocol !== "https:") return;
+    const mixed = [];
+    for (const el of document.querySelectorAll('script[src^="http://"], iframe[src^="http://"], link[rel="stylesheet"][href^="http://"]')) {
+      mixed.push(el.getAttribute("src") || el.getAttribute("href") || "");
+    }
+    const insecureForms = document.querySelectorAll('form[action^="http://"]');
+    if (mixed.length || insecureForms.length) {
+      const reasons = [];
+      if (mixed.length) reasons.push(`${mixed.length} mixed-content HTTP resource(s) loaded on HTTPS page`);
+      if (insecureForms.length) reasons.push(`${insecureForms.length} form(s) submit credentials/data over unencrypted HTTP`);
+      showBanner(
+        `PhishShield Transport Warning: ${reasons.join(" • ")}.`,
+        insecureForms.length ? "CRITICAL" : "HIGH"
+      );
+      chrome.runtime.sendMessage({
+        type: "PHISHSHIELD_RECORD_ALERT",
+        alert: {
+          type: "TLS_TRANSPORT",
+          target: location.hostname,
+          level: insecureForms.length ? "CRITICAL" : "HIGH",
+          score: insecureForms.length ? 80 : 55,
+          reasons
+        }
+      }).catch(() => {});
+    }
+  }
+
   function annotateSuspiciousLinks() {
     if (!window.PhishShieldAnalyzer) return;
     const links = document.querySelectorAll(`a[href]:not([${MARK_ATTR}])`);
@@ -126,6 +154,7 @@
   });
 
   checkInsecurePasswordForms();
+  checkTransportAndMixedContent();
   annotateSuspiciousLinks();
 
   // Re-scan dynamically loaded Gmail / SPA content
